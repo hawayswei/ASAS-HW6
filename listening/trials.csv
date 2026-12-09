@@ -1,0 +1,12 @@
+trial_id,sound,cond_id,stim_file,ref_file
+T01,peaches_16,C30,stimuli\T01.wav,stimuli\REF_peaches_16.wav
+T02,peaches_16,C38,stimuli\T02.wav,stimuli\REF_peaches_16.wav
+T03,peaches_16,STS,stimuli\T03.wav,stimuli\REF_peaches_16.wav
+T04,peaches_16,C21,stimuli\T04.wav,stimuli\REF_peaches_16.wav
+T05,peaches_16,C23,stimuli\T05.wav,stimuli\REF_peaches_16.wav
+T06,peaches_16,C26,stimuli\T06.wav,stimuli\REF_peaches_16.wav
+T07,peaches_16,C22,stimuli\T07.wav,stimuli\REF_peaches_16.wav
+T08,peaches_16,C06,stimuli\T08.wav,stimuli\REF_peaches_16.wav
+T09,peaches_16,C18,stimuli\T09.wav,stimuli\REF_peaches_16.wav
+T10,peaches_16,C24,stimuli\T10.wav,stimuli\REF_peaches_16.wav
+T11,peaches_16,STSN,stimuli\T11.wav,stimuli\REF_peaches_16.wav
