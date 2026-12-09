@@ -9,3 +9,6 @@ codegen/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Excel lock files (created while an .xlsx is open)
+~$*

@@ -58,6 +58,7 @@ sdg_listening_app        % each rater: type name, choose SPEECH / MUSIC, Start
 ```
 - 27 S+N trials per part (the baseline once). Music is cut to the loudest 8 s (16–24 s); stretched items use the same passage.
 - RAB with hidden reference; grades 1.0–5.0; SDG = grade(resynthesis) − grade(hidden reference). There is a practice trial, and a rater can resume by using the same name.
+- Every rater pushes their own results (`<name>.xlsx`, `<name>_SPEECH.csv`, `<name>_MUSIC.csv`) to GitHub; the steps are in `HOW_TO_RATE.md`.
 - Results go to `listening/sdg_test/results/<name>.xlsx`. In the SPEECH / MUSIC sheets, B11:H15 = SDG, in the same cell positions as the Google sheet's B3:H7. Rater instructions: `listening/sdg_test/HOW_TO_RATE.md`.
 
 ## 3b. Older command-window listening test → `make_listening_set`, `rab_session`

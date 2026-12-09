@@ -1,6 +1,10 @@
 # SDG listening test — instructions for raters
 
 ## Start
+0. Get the latest version first (in a terminal, inside your HW6 folder):
+   ```
+   git pull
+   ```
 1. Open MATLAB and go to the HW6 folder:
    ```matlab
    cd C:\Users\judy\Documents\MATLAB\ASAS\HW6   % or wherever your copy of HW6 is
@@ -37,3 +41,18 @@
 - SDG = grade(resynthesis) − grade(hidden reference). 0 means you heard no difference. Negative means the resynthesis is worse. Positive means you rated the original lower than the resynthesis.
 - `<name>_SPEECH.csv` / `<name>_MUSIC.csv` are the raw backups. Don't edit them; the Excel file is rebuilt from them.
 - If the Excel file is open while you rate, it can't be updated, but the CSV is still saved. Close Excel and finish one more trial, and the Excel file is rebuilt.
+
+## Submit your results to GitHub
+Do this after you have finished **both** parts (or at the end of each session). Close the Excel file first.
+Replace `<name>` with your file name: the name you typed, with spaces and `\ / : * ? " < > |` turned into `_` (e.g. "Judy Lee" -> `Judy_Lee`). The app shows the full path when a part is finished; `git status` also lists your new files.
+
+```
+git pull
+git add listening/sdg_test/results/<name>.xlsx listening/sdg_test/results/<name>_SPEECH.csv listening/sdg_test/results/<name>_MUSIC.csv
+git commit -m "SDG ratings: <name>"
+git push
+```
+- Add **only your own** three files. Never use `git add .` or `git add -A`: it would also commit other changes in your copy.
+- Every rater has different file names, so there are no merge conflicts.
+- If `git push` is rejected because someone pushed first, run `git pull --rebase` and then `git push` again.
+- If you submit after only one part, the file for the other part doesn't exist yet; leave it out of `git add`, then add it next time.
