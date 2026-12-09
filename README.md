@@ -31,7 +31,13 @@ The S team edits only `src/S_team/` and the N team edits only `src/N_team/`. `sn
 out = run_sn('audio_in/peaches_16.wav', struct('frameRate',40,'maxTracks',12,'lpOrder',8, ...
              'stretch',1.5,'pitchSemitones',0,'seed',1));
 ```
-It writes `audio_out/<sound>_{orig,S,xnoise,N,SN}.wav` (plus `_st1.50_ps+0_{S,N,SN}.wav` when stretched or shifted), all with one common gain. It also writes `results/<sound>.mp5.mat` and `figures/<sound>_spectrograms.png`. The console shows the residual check (energy of x_noise and attenuation of the tracked peaks), the MP5 numbers per second, and the noise level check. Any field of `default_params.m` can be passed, for example `minSep`, `maxJump`, `preEmph`, `noiseGainMode`.
+It writes `audio_out/<sound>/_run_sn/<sound>_{orig,S,xnoise,N,SN}.wav` (plus `_st1.50_ps+0_{S,N,SN}.wav` when stretched or shifted), all with one common gain. It also writes `results/<sound>.mp5.mat` and `figures/<sound>_spectrograms.png`. The console shows the residual check (energy of x_noise and attenuation of the tracked peaks), the MP5 numbers per second, and the noise level check. Any field of `default_params.m` can be passed, for example `minSep`, `maxJump`, `preEmph`, `noiseGainMode`.
+
+## 1b. One-factor-at-a-time sweep (S, N, SN sorted by parameter) → `make_param_sweep`
+```matlab
+make_param_sweep('audio_in/peaches_16.wav');   % about 20 s, 106 files + index.csv
+```
+Writes `audio_out/<sound>/{00_original, 01_pitch_shift, 02_time_dilation, 03_frame_rate, 04_LP_order, 05_numTracks}/` with one common gain. See `audio_out/README.md` for the folder layout and file names.
 
 ## 2. Whole grid + PEAQ → `run_grid`, `run_peaq`
 ```matlab
@@ -45,7 +51,16 @@ run_peaq();                                                     % sanity checks,
 - The grid can be changed with `run_grid(wav, struct('frameRates',[20 40],'maxTracks',[12 24],'lpOrders',[8 16]))`.
 - PEAQ takes about 1 s per 3-s file.
 
-## 3. Listening test → `make_listening_set`, `rab_session`
+## 3. Listening test with GUI (used by the group) → `make_sdg_set`, `sdg_listening_app`
+```matlab
+make_sdg_set();          % once: blind stimuli from the two sweeps (peaches_16 = SPEECH, sqam69_abba = MUSIC)
+sdg_listening_app        % each rater: type name, choose SPEECH / MUSIC, Start
+```
+- 27 S+N trials per part (the baseline once). Music is cut to the loudest 8 s (16–24 s); stretched items use the same passage.
+- RAB with hidden reference; grades 1.0–5.0; SDG = grade(resynthesis) − grade(hidden reference). There is a practice trial, and a rater can resume by using the same name.
+- Results go to `listening/sdg_test/results/<name>.xlsx`. In the SPEECH / MUSIC sheets, B11:H15 = SDG, in the same cell positions as the Google sheet's B3:H7. Rater instructions: `listening/sdg_test/HOW_TO_RATE.md`.
+
+## 3b. Older command-window listening test → `make_listening_set`, `rab_session`
 ```matlab
 make_listening_set({'peaches_16','draw_16'}, struct('includeStretch', true));   % after run_grid
 rab_session('R1')     % each rater on their own computer or session: R1 ... R6

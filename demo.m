@@ -18,7 +18,7 @@ fprintf('Noise level check: global %+.2f dB, per-frame median %+.2f dB\n', ...
 fprintf('Sanity: x - (y_dec + x_noise) max abs error = %.2e\n', max(abs(out.x - out.yDec - out.xNoise)));
 
 %% 2) PEAQ sanity checks on the run_sn files
-base = fullfile(root, 'audio_out', 'peaches_16');
+base = fullfile(root, 'audio_out', 'peaches_16', '_run_sn', 'peaches_16');
 fprintf('\nPEAQ sanity checks (ODG, PEAQ Basic):\n');
 fprintf('  original vs original : %+.3f (expect about 0)\n', peaq_odg([base '_orig.wav'], [base '_orig.wav']));
 fprintf('  original vs S-only   : %+.3f (expect clearly negative)\n', peaq_odg([base '_orig.wav'], [base '_S.wav']));

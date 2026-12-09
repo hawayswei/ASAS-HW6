@@ -6,12 +6,12 @@ function out = run_sn(wavPath, params)
 %   Any field of default_params can be given in params.
 %
 %   Files written (one common gain for all of them):
-%     audio_out/<sound>_orig.wav     original (mono, fs = params.fs)
-%     audio_out/<sound>_S.wav        sine part, resynthesized (AdditiveSynth2026_HsuSM)
-%     audio_out/<sound>_xnoise.wav   residual x - y_dec
-%     audio_out/<sound>_N.wav        noise resynthesis (LPC)
-%     audio_out/<sound>_SN.wav       S + N
-%     audio_out/<sound>_<tag>_S/N/SN.wav   if stretch ~= 1 or pitchSemitones ~= 0
+%     audio_out/<sound>/_run_sn/<sound>_orig.wav     original (mono, fs = params.fs)
+%     audio_out/<sound>/_run_sn/<sound>_S.wav        sine part, resynthesized (AdditiveSynth2026_HsuSM)
+%     audio_out/<sound>/_run_sn/<sound>_xnoise.wav   residual x - y_dec
+%     audio_out/<sound>/_run_sn/<sound>_N.wav        noise resynthesis (LPC)
+%     audio_out/<sound>/_run_sn/<sound>_SN.wav       S + N
+%     audio_out/<sound>/_run_sn/<sound>_<tag>_S/N/SN.wav   if stretch ~= 1 or pitchSemitones ~= 0
 %     results/<sound>.mp5.mat        all parameters (mp5 struct)
 %     figures/<sound>_spectrograms.png
 %   out contains every signal, the S/N structs, the residual check (out.decomp),
@@ -31,7 +31,8 @@ out.sound = sound;
 save(fullfile(P.resultsDir, [sound '.mp5.mat']), '-struct', 'out', 'mp5');
 
 if P.writeAudio
-    base = fullfile(P.outDir, sound);
+    base = fullfile(P.outDir, sound, '_run_sn', sound);
+    if ~exist(fileparts(base), 'dir'), mkdir(fileparts(base)); end
     sigs = {out.x, out.y, out.xNoise, out.noise, out.mix};
     paths = strcat(base, {'_orig.wav', '_S.wav', '_xnoise.wav', '_N.wav', '_SN.wav'});
     if ~isempty(out.mod)
